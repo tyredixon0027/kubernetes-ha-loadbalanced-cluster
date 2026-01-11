@@ -1,0 +1,15 @@
+
+
+cat <<EOF > kubeadm/kubeadm-config.yaml
+apiVersion: kubeadm.k8s.io/v1beta3
+kind: ClusterConfiguration
+kubernetesVersion: v1.29.0
+controlPlaneEndpoint: "lb.k8s.local:6443"
+networking:
+  podSubnet: "192.168.0.0/16"
+---
+apiVersion: kubeadm.k8s.io/v1beta3
+kind: InitConfiguration
+nodeRegistration:
+  criSocket: unix:///var/run/containerd/containerd.sock
+EOF
